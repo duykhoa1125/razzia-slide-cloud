@@ -641,16 +641,16 @@
     body[data-sync-status="connecting"] .sync-dot { background: #D97706; }
 
     #sync-backdrop {
-      position: fixed; inset: 0; z-index: 68; background: rgba(13,13,13,0.18);
+      position: fixed; inset: 0; z-index: 68; background: rgba(13,13,13,0.16);
       display: none;
     }
     #sync-backdrop.open { display: block; }
     #sync-panel {
       position: fixed; right: 20px; bottom: 58px; z-index: 70;
-      width: min(360px, calc(100vw - 24px));
+      width: min(340px, calc(100vw - 24px));
       background: #FFFFFF; border: 1.8px solid #0D0D0D; border-radius: 18px;
       padding: 16px 18px; box-shadow: 0 18px 44px rgba(0,0,0,0.16);
-      display: none; flex-direction: column; gap: 12px;
+      display: none; flex-direction: column; gap: 11px;
       font-family: var(--sans); color: var(--ink);
     }
     #sync-panel.open { display: flex; }
@@ -667,13 +667,6 @@
       line-height: 1.45;
     }
     .sp-status b { color: var(--ink); }
-    .sp-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .sp-seg button {
-      border: 1.5px solid var(--ink); border-radius: 10px; padding: 8px 10px;
-      font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
-      background: #fff; color: var(--ink);
-    }
-    .sp-seg button.on { background: var(--ink); color: #fff; }
     .sp-actions { display: flex; flex-direction: column; gap: 6px; }
     .sp-btn {
       width: 100%; text-align: left; border: 1.3px solid var(--line); border-radius: 10px;
@@ -692,36 +685,8 @@
       border-radius: 9px; padding: 6px 12px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
-    /* 2-Button Role Picker Overlay */
-    #role-gate {
-      position: fixed; inset: 0; z-index: 80;
-      background: rgba(255,255,255,0.92); backdrop-filter: blur(6px);
-      display: none; align-items: center; justify-content: center; padding: 20px;
-    }
-    #role-gate.open { display: flex; }
-    .rg-card {
-      width: min(460px, 100%); background: #fff; border: 2px solid var(--ink);
-      border-radius: 22px; padding: 26px 24px; text-align: center;
-      box-shadow: 0 22px 54px rgba(0,0,0,0.12);
-    }
-    .rg-card h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 8px; }
-    .rg-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; line-height: 1.45; }
-    .rg-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .rg-btn {
-      border: 1.8px solid var(--ink); border-radius: 16px; padding: 18px 14px;
-      cursor: pointer; font-family: inherit; text-align: left;
-      background: #fff; color: var(--ink); transition: transform 0.14s ease, background 0.14s ease;
-      display: flex; flex-direction: column; gap: 5px;
-    }
-    .rg-btn:hover { transform: translateY(-2px); background: var(--bg-2); }
-    .rg-btn.dark { background: var(--ink); color: #fff; }
-    .rg-btn.dark:hover { background: #222; }
-    .rg-btn b { font-size: 17px; font-weight: 800; }
-    .rg-btn span { font-size: 12px; opacity: 0.78; font-weight: 600; line-height: 1.35; }
-    @media (max-width: 520px) { .rg-btns { grid-template-columns: 1fr; } }
-
     @media print {
-      #sync-panel, #sync-backdrop, #role-gate { display: none !important; }
+      #sync-panel, #sync-backdrop { display: none !important; }
       @page { size: 1280px 720px; margin: 0; }
       html, body { width: auto; height: auto; overflow: visible; background: #fff; }
       #prog, #overview, .hud, .edge-nav { display: none !important; }
@@ -808,7 +773,7 @@
         <span class="p-num">01 / 19</span>
         <div class="hud">
           <button type="button" class="mob-only" data-action="prev" title="Slide trước">←</button>
-          <button type="button" class="sync-btn" data-action="sync" title="Đồng bộ đa thiết bị"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
+          <button type="button" class="sync-btn" data-action="sync" title="Trạng thái đồng bộ trực tiếp"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
           <button type="button" data-action="fs" title="Toàn màn hình (F)">Full</button>
           <button type="button" class="mob-only" data-action="next" title="Slide tiếp">→</button>
         </div>
@@ -892,7 +857,7 @@
         <span class="p-num">02 / 19</span>
         <div class="hud">
           <button type="button" class="mob-only" data-action="prev" title="Slide trước">←</button>
-          <button type="button" class="sync-btn" data-action="sync" title="Đồng bộ đa thiết bị"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
+          <button type="button" class="sync-btn" data-action="sync" title="Trạng thái đồng bộ trực tiếp"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
           <button type="button" data-action="fs" title="Toàn màn hình (F)">Full</button>
           <button type="button" class="mob-only" data-action="next" title="Slide tiếp">→</button>
         </div>
@@ -941,7 +906,7 @@
         <span class="p-num">03 / 19</span>
         <div class="hud">
           <button type="button" class="mob-only" data-action="prev" title="Slide trước">←</button>
-          <button type="button" class="sync-btn" data-action="sync" title="Đồng bộ đa thiết bị"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
+          <button type="button" class="sync-btn" data-action="sync" title="Trạng thái đồng bộ trực tiếp"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
           <button type="button" data-action="fs" title="Toàn màn hình (F)">Full</button>
           <button type="button" class="mob-only" data-action="next" title="Slide tiếp">→</button>
         </div>
@@ -1015,7 +980,7 @@
         <span class="p-num">04 / 19</span>
         <div class="hud">
           <button type="button" class="mob-only" data-action="prev" title="Slide trước">←</button>
-          <button type="button" class="sync-btn" data-action="sync" title="Đồng bộ đa thiết bị"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
+          <button type="button" class="sync-btn" data-action="sync" title="Trạng thái đồng bộ trực tiếp"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
           <button type="button" data-action="fs" title="Toàn màn hình (F)">Full</button>
           <button type="button" class="mob-only" data-action="next" title="Slide tiếp">→</button>
         </div>
@@ -1096,7 +1061,7 @@
         <span class="p-num">05 / 19</span>
         <div class="hud">
           <button type="button" class="mob-only" data-action="prev" title="Slide trước">←</button>
-          <button type="button" class="sync-btn" data-action="sync" title="Đồng bộ đa thiết bị"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
+          <button type="button" class="sync-btn" data-action="sync" title="Trạng thái đồng bộ trực tiếp"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
           <button type="button" data-action="fs" title="Toàn màn hình (F)">Full</button>
           <button type="button" class="mob-only" data-action="next" title="Slide tiếp">→</button>
         </div>
@@ -1152,7 +1117,7 @@
         <span class="p-num">06 / 19</span>
         <div class="hud">
           <button type="button" class="mob-only" data-action="prev" title="Slide trước">←</button>
-          <button type="button" class="sync-btn" data-action="sync" title="Đồng bộ đa thiết bị"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
+          <button type="button" class="sync-btn" data-action="sync" title="Trạng thái đồng bộ trực tiếp"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
           <button type="button" data-action="fs" title="Toàn màn hình (F)">Full</button>
           <button type="button" class="mob-only" data-action="next" title="Slide tiếp">→</button>
         </div>
@@ -1223,7 +1188,7 @@
         <span class="p-num">07 / 19</span>
         <div class="hud">
           <button type="button" class="mob-only" data-action="prev" title="Slide trước">←</button>
-          <button type="button" class="sync-btn" data-action="sync" title="Đồng bộ đa thiết bị"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
+          <button type="button" class="sync-btn" data-action="sync" title="Trạng thái đồng bộ trực tiếp"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
           <button type="button" data-action="fs" title="Toàn màn hình (F)">Full</button>
           <button type="button" class="mob-only" data-action="next" title="Slide tiếp">→</button>
         </div>
@@ -1300,7 +1265,7 @@
         <span class="p-num">08 / 19</span>
         <div class="hud">
           <button type="button" class="mob-only" data-action="prev" title="Slide trước">←</button>
-          <button type="button" class="sync-btn" data-action="sync" title="Đồng bộ đa thiết bị"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
+          <button type="button" class="sync-btn" data-action="sync" title="Trạng thái đồng bộ trực tiếp"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
           <button type="button" data-action="fs" title="Toàn màn hình (F)">Full</button>
           <button type="button" class="mob-only" data-action="next" title="Slide tiếp">→</button>
         </div>
@@ -1369,7 +1334,7 @@
         <span class="p-num">09 / 19</span>
         <div class="hud">
           <button type="button" class="mob-only" data-action="prev" title="Slide trước">←</button>
-          <button type="button" class="sync-btn" data-action="sync" title="Đồng bộ đa thiết bị"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
+          <button type="button" class="sync-btn" data-action="sync" title="Trạng thái đồng bộ trực tiếp"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
           <button type="button" data-action="fs" title="Toàn màn hình (F)">Full</button>
           <button type="button" class="mob-only" data-action="next" title="Slide tiếp">→</button>
         </div>
@@ -1479,7 +1444,7 @@
         <span class="p-num">10 / 19</span>
         <div class="hud">
           <button type="button" class="mob-only" data-action="prev" title="Slide trước">←</button>
-          <button type="button" class="sync-btn" data-action="sync" title="Đồng bộ đa thiết bị"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
+          <button type="button" class="sync-btn" data-action="sync" title="Trạng thái đồng bộ trực tiếp"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
           <button type="button" data-action="fs" title="Toàn màn hình (F)">Full</button>
           <button type="button" class="mob-only" data-action="next" title="Slide tiếp">→</button>
         </div>
@@ -1564,7 +1529,7 @@
         <span class="p-num">11 / 19</span>
         <div class="hud">
           <button type="button" class="mob-only" data-action="prev" title="Slide trước">←</button>
-          <button type="button" class="sync-btn" data-action="sync" title="Đồng bộ đa thiết bị"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
+          <button type="button" class="sync-btn" data-action="sync" title="Trạng thái đồng bộ trực tiếp"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
           <button type="button" data-action="fs" title="Toàn màn hình (F)">Full</button>
           <button type="button" class="mob-only" data-action="next" title="Slide tiếp">→</button>
         </div>
@@ -1644,7 +1609,7 @@
         <span class="p-num">12 / 19</span>
         <div class="hud">
           <button type="button" class="mob-only" data-action="prev" title="Slide trước">←</button>
-          <button type="button" class="sync-btn" data-action="sync" title="Đồng bộ đa thiết bị"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
+          <button type="button" class="sync-btn" data-action="sync" title="Trạng thái đồng bộ trực tiếp"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
           <button type="button" data-action="fs" title="Toàn màn hình (F)">Full</button>
           <button type="button" class="mob-only" data-action="next" title="Slide tiếp">→</button>
         </div>
@@ -1692,7 +1657,7 @@
         <span class="p-num">13 / 19</span>
         <div class="hud">
           <button type="button" class="mob-only" data-action="prev" title="Slide trước">←</button>
-          <button type="button" class="sync-btn" data-action="sync" title="Đồng bộ đa thiết bị"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
+          <button type="button" class="sync-btn" data-action="sync" title="Trạng thái đồng bộ trực tiếp"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
           <button type="button" data-action="fs" title="Toàn màn hình (F)">Full</button>
           <button type="button" class="mob-only" data-action="next" title="Slide tiếp">→</button>
         </div>
@@ -1768,7 +1733,7 @@
         <span class="p-num">14 / 19</span>
         <div class="hud">
           <button type="button" class="mob-only" data-action="prev" title="Slide trước">←</button>
-          <button type="button" class="sync-btn" data-action="sync" title="Đồng bộ đa thiết bị"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
+          <button type="button" class="sync-btn" data-action="sync" title="Trạng thái đồng bộ trực tiếp"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
           <button type="button" data-action="fs" title="Toàn màn hình (F)">Full</button>
           <button type="button" class="mob-only" data-action="next" title="Slide tiếp">→</button>
         </div>
@@ -1836,7 +1801,7 @@
         <span class="p-num">15 / 19</span>
         <div class="hud">
           <button type="button" class="mob-only" data-action="prev" title="Slide trước">←</button>
-          <button type="button" class="sync-btn" data-action="sync" title="Đồng bộ đa thiết bị"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
+          <button type="button" class="sync-btn" data-action="sync" title="Trạng thái đồng bộ trực tiếp"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
           <button type="button" data-action="fs" title="Toàn màn hình (F)">Full</button>
           <button type="button" class="mob-only" data-action="next" title="Slide tiếp">→</button>
         </div>
@@ -1930,7 +1895,7 @@
         <span class="p-num">16 / 19</span>
         <div class="hud">
           <button type="button" class="mob-only" data-action="prev" title="Slide trước">←</button>
-          <button type="button" class="sync-btn" data-action="sync" title="Đồng bộ đa thiết bị"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
+          <button type="button" class="sync-btn" data-action="sync" title="Trạng thái đồng bộ trực tiếp"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
           <button type="button" data-action="fs" title="Toàn màn hình (F)">Full</button>
           <button type="button" class="mob-only" data-action="next" title="Slide tiếp">→</button>
         </div>
@@ -2000,7 +1965,7 @@
         <span class="p-num">17 / 19</span>
         <div class="hud">
           <button type="button" class="mob-only" data-action="prev" title="Slide trước">←</button>
-          <button type="button" class="sync-btn" data-action="sync" title="Đồng bộ đa thiết bị"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
+          <button type="button" class="sync-btn" data-action="sync" title="Trạng thái đồng bộ trực tiếp"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
           <button type="button" data-action="fs" title="Toàn màn hình (F)">Full</button>
           <button type="button" class="mob-only" data-action="next" title="Slide tiếp">→</button>
         </div>
@@ -2086,7 +2051,7 @@
         <span class="p-num">18 / 19</span>
         <div class="hud">
           <button type="button" class="mob-only" data-action="prev" title="Slide trước">←</button>
-          <button type="button" class="sync-btn" data-action="sync" title="Đồng bộ đa thiết bị"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
+          <button type="button" class="sync-btn" data-action="sync" title="Trạng thái đồng bộ trực tiếp"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
           <button type="button" data-action="fs" title="Toàn màn hình (F)">Full</button>
           <button type="button" class="mob-only" data-action="next" title="Slide tiếp">→</button>
         </div>
@@ -2140,7 +2105,7 @@
         <span class="p-num">19 / 19</span>
         <div class="hud">
           <button type="button" class="mob-only" data-action="prev" title="Slide trước">←</button>
-          <button type="button" class="sync-btn" data-action="sync" title="Đồng bộ đa thiết bị"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
+          <button type="button" class="sync-btn" data-action="sync" title="Trạng thái đồng bộ trực tiếp"><i class="sync-dot"></i><span class="sync-lbl">Live</span></button><button type="button" data-action="grid" title="Xem lưới (G)">Lưới</button>
           <button type="button" data-action="fs" title="Toàn màn hình (F)">Full</button>
           <button type="button" class="mob-only" data-action="next" title="Slide tiếp">→</button>
         </div>
@@ -2161,38 +2126,15 @@
   </div>
 
 
-  <div id="role-gate" aria-label="Chọn vai trò vào phòng">
-    <div class="rg-card">
-      <div class="eyebrow">RAZZIA CLOUD · ĐỒNG BỘ TRỰC TUYẾN</div>
-      <h2>Bạn vào phòng với vai trò nào?</h2>
-      <p>Cả 2 vai trò đều tự lướt slide được khi tới lượt mình — mọi máy khác tự động cập nhật theo thời gian thực.</p>
-      <div class="rg-btns">
-        <button type="button" class="rg-btn dark" id="rg-presenter">
-          <b>Người chiếu</b>
-          <span>Share màn hình &amp; tự bấm khi tới lượt mình</span>
-        </button>
-        <button type="button" class="rg-btn" id="rg-member">
-          <b>Thành viên</b>
-          <span>Lướt slide từ laptop hoặc điện thoại</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
   <div id="sync-backdrop"></div>
   <aside id="sync-panel" aria-label="Cài đặt đồng bộ slide">
     <div class="sp-head">
       <h3><i class="sync-dot"></i>Đồng bộ trực tuyến</h3>
       <button type="button" class="sp-close" id="sp-close" aria-label="Đóng">×</button>
     </div>
-    <div class="sp-status" id="sp-status">Đang khởi tạo kết nối...</div>
-    <div class="sp-seg">
-      <button type="button" id="sp-role-presenter">Người chiếu</button>
-      <button type="button" id="sp-role-member">Thành viên</button>
-    </div>
+    <div class="sp-status" id="sp-status">Đang kết nối...</div>
     <div class="sp-actions">
-      <button type="button" class="sp-btn" id="sp-copy-presenter"><span>Copy link Người chiếu</span><span>Copy</span></button>
-      <button type="button" class="sp-btn" id="sp-copy-member"><span>Copy link Thành viên</span><span>Copy</span></button>
+      <button type="button" class="sp-btn" id="sp-copy-link"><span>Copy link phòng slide</span><span>Copy</span></button>
       <button type="button" class="sp-btn" id="sp-reset-1"><span>Đưa mọi máy về Slide 01</span><span>↺</span></button>
       <button type="button" class="sp-btn" id="sp-toggle"><span>Đồng bộ trực tiếp</span><b id="sp-toggle-state">Đang bật</b></button>
       <a class="sp-btn" id="sp-script-link" href="./script.html" target="_blank" rel="noopener"><span>Mở Kịch bản đồng bộ (script.html)</span><span>↗</span></a>
@@ -2214,11 +2156,8 @@
       const ovGrid = document.getElementById('ov-grid');
       const syncPanel = document.getElementById('sync-panel');
       const syncBackdrop = document.getElementById('sync-backdrop');
-      const roleGate = document.getElementById('role-gate');
       const spStatus = document.getElementById('sp-status');
       const spToggleState = document.getElementById('sp-toggle-state');
-      const spRolePresenter = document.getElementById('sp-role-presenter');
-      const spRoleMember = document.getElementById('sp-role-member');
       const spRoomInput = document.getElementById('sp-room-input');
       const spScriptLink = document.getElementById('sp-script-link');
       const total = slides.length;
@@ -2258,9 +2197,8 @@
 
       function updateSyncUi(info) {
         document.body.dataset.syncStatus = info.status;
-        document.body.dataset.syncRole = info.role;
         const label = info.status === 'live'
-          ? (info.role === 'presenter' ? 'Người chiếu' : 'Thành viên')
+          ? 'Live'
           : info.status === 'local'
             ? 'Local'
             : info.status === 'connecting'
@@ -2269,7 +2207,7 @@
         document.querySelectorAll('.sync-lbl').forEach((el) => { el.textContent = label; });
 
         const desc = info.status === 'live'
-          ? `<b>Đang đồng bộ trực tiếp</b> · Phòng <code>${info.room}</code><br>${info.role === 'presenter' ? 'Vai <b>Người chiếu</b>: tự chạy khi thành viên lướt và vẫn bấm được khi tới lượt mình.' : 'Vai <b>Thành viên</b>: lướt slide trực tiếp để đồng bộ lên màn hình Người chiếu.'}`
+          ? `<b>Đang đồng bộ tất cả thiết bị</b> · Phòng <code>${info.room}</code><br>Bất kỳ ai lướt slide, mọi máy đang mở link đều tự động nhảy theo.`
           : info.status === 'local'
             ? `<b>Đồng bộ cục bộ (cùng trình duyệt)</b> · Phòng <code>${info.room}</code>`
             : info.status === 'connecting'
@@ -2277,10 +2215,8 @@
               : `<b>Đã tắt đồng bộ</b> · Slide chạy độc lập trên máy này.`;
         spStatus.innerHTML = desc;
         spToggleState.textContent = info.enabled ? 'Đang bật' : 'Đang tắt';
-        spRolePresenter.classList.toggle('on', info.role === 'presenter');
-        spRoleMember.classList.toggle('on', info.role === 'member');
         spRoomInput.value = info.room;
-        spScriptLink.href = sync ? sync.buildUrl('./script.html', '', info.room) : './script.html';
+        spScriptLink.href = sync ? sync.buildUrl('./script.html', info.room) : './script.html';
       }
 
       function toggleOverview(force) {
@@ -2323,7 +2259,6 @@
       document.getElementById('edge-right').addEventListener('click', () => go(curr + 1));
 
       document.addEventListener('click', (e) => {
-        if (roleGate.classList.contains('open')) return;
         if (overview.classList.contains('open')) return;
         if (e.target.closest('#sync-panel')) return;
         if (e.target.closest('#edge-left, #edge-right')) return;
@@ -2355,50 +2290,30 @@
       document.getElementById('sp-close').addEventListener('click', () => toggleSyncPanel(false));
       syncBackdrop.addEventListener('click', () => toggleSyncPanel(false));
 
-      function pickRole(nextRole) {
-        sync?.setRole(nextRole);
-        roleGate.classList.remove('open');
-        try {
-          const u = new URL(location.href);
-          u.searchParams.set('role', nextRole);
-          history.replaceState(null, '', u.pathname + u.search + '#slide-' + curr);
-        } catch {}
-      }
-
-      document.getElementById('rg-presenter').addEventListener('click', () => pickRole('presenter'));
-      document.getElementById('rg-member').addEventListener('click', () => pickRole('member'));
-      spRolePresenter.addEventListener('click', () => pickRole('presenter'));
-      spRoleMember.addEventListener('click', () => pickRole('member'));
       document.getElementById('sp-toggle').addEventListener('click', () => sync?.setEnabled(!sync.enabled));
       document.getElementById('sp-reset-1').addEventListener('click', () => {
         go(1, { force: true });
         toggleSyncPanel(false);
       });
 
-      function wireCopy(id, targetRole) {
-        const el = document.getElementById(id);
-        el.addEventListener('click', () => {
-          const url = sync.buildUrl('./index.html', targetRole);
-          navigator.clipboard?.writeText(url).then(() => {
-            const tag = el.lastElementChild;
-            const prev = tag.textContent;
-            tag.textContent = 'Đã copy ✓';
-            setTimeout(() => { tag.textContent = prev; }, 1400);
-          });
+      const copyBtn = document.getElementById('sp-copy-link');
+      copyBtn.addEventListener('click', () => {
+        const url = sync.buildUrl('./index.html');
+        navigator.clipboard?.writeText(url).then(() => {
+          const tag = copyBtn.lastElementChild;
+          const prev = tag.textContent;
+          tag.textContent = 'Đã copy ✓';
+          setTimeout(() => { tag.textContent = prev; }, 1400);
         });
-      }
-      wireCopy('sp-copy-presenter', 'presenter');
-      wireCopy('sp-copy-member', 'member');
+      });
 
       document.getElementById('sp-room-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        const nextUrl = sync.buildUrl('./index.html', sync.role, spRoomInput.value);
-        location.href = nextUrl;
+        location.href = sync.buildUrl('./index.html', spRoomInput.value);
       });
 
       document.addEventListener('keydown', (e) => {
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
-        if (roleGate.classList.contains('open')) return;
         if (syncPanel.classList.contains('open')) {
           if (e.key === 'Escape') { e.preventDefault(); toggleSyncPanel(false); }
           return;
@@ -2446,11 +2361,6 @@
         onSlide: (n) => go(n, { remote: true }),
         onStatus: updateSyncUi,
       });
-
-      const initParams = new URLSearchParams(location.search);
-      if (sync.enabled && !initParams.has('role') && !initParams.has('mode')) {
-        roleGate.classList.add('open');
-      }
     })();
   </script>
 </body>

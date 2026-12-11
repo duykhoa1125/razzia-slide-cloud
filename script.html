@@ -740,7 +740,7 @@ aws lambda invoke --region ap-southeast-2 --profile razzia --function-name razzi
       onSlide: (n) => highlightSlide(n, true),
       onStatus: (info) => {
         liveBar.dataset.status = info.status;
-        lbOpenSlide.href = sync ? sync.buildUrl('./index.html', 'member', info.room) : './index.html';
+        lbOpenSlide.href = sync ? sync.buildUrl('./index.html', info.room) : './index.html';
         highlightSlide(curr, false);
       },
     });

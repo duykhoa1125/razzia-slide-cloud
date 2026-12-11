@@ -17,8 +17,6 @@
     const params = new URLSearchParams(location.search);
     const room = sanitizeRoom(params.get('room'));
     let enabled = params.get('sync') !== '0';
-    const rawRole = params.get('role') || (params.get('mode') === 'view' ? 'presenter' : '');
-    let role = rawRole === 'presenter' ? 'presenter' : 'member';
 
     const topic = TOPIC_PREFIX + room;
     const clientId = 'c_' + Math.random().toString(36).slice(2, 10);
@@ -31,7 +29,7 @@
 
     function setStatus(next) {
       status = next;
-      onStatus?.({ status, enabled, role, room, topic });
+      onStatus?.({ status, enabled, room, topic });
     }
 
     function applyIncoming(slide, sender, msgId) {
@@ -73,9 +71,7 @@
       const url = `${NTFY_BASE}/${encodeURIComponent(topic)}/sse?since=12h`;
       es = new EventSource(url);
 
-      es.addEventListener('open', () => {
-        setStatus('live');
-      });
+      es.addEventListener('open', () => setStatus('live'));
 
       es.addEventListener('message', (ev) => {
         try {
@@ -146,19 +142,12 @@
       }
     }
 
-    function setRole(next) {
-      role = next === 'presenter' ? 'presenter' : 'member';
-      onStatus?.({ status, enabled, role, room, topic });
-    }
-
-    function buildUrl(targetPage, targetRole, targetRoom = room) {
+    function buildUrl(targetPage, targetRoom = room) {
       const u = new URL(targetPage, location.href);
       u.search = '';
       u.hash = '';
       const r = sanitizeRoom(targetRoom);
       if (r !== DEFAULT_ROOM) u.searchParams.set('room', r);
-      if (targetRole === 'presenter') u.searchParams.set('role', 'presenter');
-      else if (targetRole === 'member') u.searchParams.set('role', 'member');
       return u.toString();
     }
 
@@ -166,12 +155,10 @@
 
     return {
       get room() { return room; },
-      get role() { return role; },
       get enabled() { return enabled; },
       get status() { return status; },
       publish,
       setEnabled,
-      setRole,
       buildUrl,
       reconnect: connect,
     };

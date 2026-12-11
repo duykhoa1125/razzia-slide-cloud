@@ -1,17 +1,12 @@
-# Razzia Cloud — Live Sync Presentation Slides (Nhóm 7 · HK261)
+# Razzia Cloud — Slide Thuyết Trình Đồng Bộ Trực Tuyến (Nhóm 7 · HK261)
 
-Bộ slide thuyết trình HTML 19 trang + kịch bản thuyết trình đồng bộ trực tiếp nhiều thiết bị qua HTTPS SSE (`ntfy.sh` + `BroadcastChannel`), deploy tĩnh trên **GitHub Pages**.
+Mở link là vào thẳng slide và tự động đồng bộ trạng thái giữa tất cả thiết bị đang mở — ai bấm chuyển slide, mọi màn hình khác đều tự nhảy theo.
 
-## 2 Link đơn giản khi thuyết trình Online
+## Link sử dụng
 
-Cả **Người chiếu** và **Thành viên** đều tự bấm chuyển slide được khi tới lượt mình nói; mọi máy khác tự động cập nhật theo thời gian thực:
-
-- **Người chiếu (Share Screen — tự chạy khi thành viên lướt, vẫn bấm được khi tới lượt mình):**
-  https://duykhoa1125.github.io/razzia-slide-cloud/?role=presenter
-- **Thành viên (Vào phòng lướt slide từ laptop hoặc điện thoại):**
-  https://duykhoa1125.github.io/razzia-slide-cloud/?role=member
-- **Kịch bản thuyết trình đồng bộ (tự cuộn theo slide đang chiếu + có nút chuyển slide):**
+- **Slide thuyết trình (1 link duy nhất cho cả 4 người):**
+  https://duykhoa1125.github.io/razzia-slide-cloud/
+- **Kịch bản nói đồng bộ (tự cuộn theo slide đang chiếu + có nút chuyển slide):**
   https://duykhoa1125.github.io/razzia-slide-cloud/script.html
 
-## Đổi phòng riêng (nếu muốn tập duyệt tách biệt)
-Thêm `&room=ten-phong` vào cuối link hoặc bấm nút **`● Người chiếu` / `● Thành viên`** ở góc dưới bên phải slide để chuyển vai, đưa mọi máy về Slide 01 hoặc đổi phòng.
+*(Cần đổi phòng riêng khi tập duyệt? Thêm `?room=ten-phong` vào cuối link hoặc bấm chấm xanh **`● Live`** ở góc dưới bên phải.)*
