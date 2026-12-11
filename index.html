@@ -639,7 +639,6 @@
     body[data-sync-status="live"] .sync-dot { background: #16A34A; box-shadow: 0 0 0 2px rgba(22,163,74,0.22); }
     body[data-sync-status="local"] .sync-dot { background: #2563EB; }
     body[data-sync-status="connecting"] .sync-dot { background: #D97706; }
-    body[data-sync-mode="view"] .edge-nav { display: none; }
 
     #sync-backdrop {
       position: fixed; inset: 0; z-index: 68; background: rgba(13,13,13,0.18);
@@ -693,8 +692,36 @@
       border-radius: 9px; padding: 6px 12px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
+    /* 2-Button Role Picker Overlay */
+    #role-gate {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    #role-gate.open { display: flex; }
+    .rg-card {
+      width: min(460px, 100%); background: #fff; border: 2px solid var(--ink);
+      border-radius: 22px; padding: 26px 24px; text-align: center;
+      box-shadow: 0 22px 54px rgba(0,0,0,0.12);
+    }
+    .rg-card h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 8px; }
+    .rg-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; line-height: 1.45; }
+    .rg-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .rg-btn {
+      border: 1.8px solid var(--ink); border-radius: 16px; padding: 18px 14px;
+      cursor: pointer; font-family: inherit; text-align: left;
+      background: #fff; color: var(--ink); transition: transform 0.14s ease, background 0.14s ease;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .rg-btn:hover { transform: translateY(-2px); background: var(--bg-2); }
+    .rg-btn.dark { background: var(--ink); color: #fff; }
+    .rg-btn.dark:hover { background: #222; }
+    .rg-btn b { font-size: 17px; font-weight: 800; }
+    .rg-btn span { font-size: 12px; opacity: 0.78; font-weight: 600; line-height: 1.35; }
+    @media (max-width: 520px) { .rg-btns { grid-template-columns: 1fr; } }
+
     @media print {
-      #sync-panel, #sync-backdrop { display: none !important; }
+      #sync-panel, #sync-backdrop, #role-gate { display: none !important; }
       @page { size: 1280px 720px; margin: 0; }
       html, body { width: auto; height: auto; overflow: visible; background: #fff; }
       #prog, #overview, .hud, .edge-nav { display: none !important; }
@@ -2134,6 +2161,24 @@
   </div>
 
 
+  <div id="role-gate" aria-label="Chọn vai trò vào phòng">
+    <div class="rg-card">
+      <div class="eyebrow">RAZZIA CLOUD · ĐỒNG BỘ TRỰC TUYẾN</div>
+      <h2>Bạn vào phòng với vai trò nào?</h2>
+      <p>Cả 2 vai trò đều tự lướt slide được khi tới lượt mình — mọi máy khác tự động cập nhật theo thời gian thực.</p>
+      <div class="rg-btns">
+        <button type="button" class="rg-btn dark" id="rg-presenter">
+          <b>Người chiếu</b>
+          <span>Share màn hình &amp; tự bấm khi tới lượt mình</span>
+        </button>
+        <button type="button" class="rg-btn" id="rg-member">
+          <b>Thành viên</b>
+          <span>Lướt slide từ laptop hoặc điện thoại</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div id="sync-backdrop"></div>
   <aside id="sync-panel" aria-label="Cài đặt đồng bộ slide">
     <div class="sp-head">
@@ -2142,14 +2187,14 @@
     </div>
     <div class="sp-status" id="sp-status">Đang khởi tạo kết nối...</div>
     <div class="sp-seg">
-      <button type="button" id="sp-mode-control">Điều khiển (4 bạn)</button>
-      <button type="button" id="sp-mode-view">Chỉ chiếu (Share)</button>
+      <button type="button" id="sp-role-presenter">Người chiếu</button>
+      <button type="button" id="sp-role-member">Thành viên</button>
     </div>
     <div class="sp-actions">
-      <button type="button" class="sp-btn" id="sp-toggle"><span>Bật / Tắt đồng bộ</span><b id="sp-toggle-state">Đang bật</b></button>
+      <button type="button" class="sp-btn" id="sp-copy-presenter"><span>Copy link Người chiếu</span><span>Copy</span></button>
+      <button type="button" class="sp-btn" id="sp-copy-member"><span>Copy link Thành viên</span><span>Copy</span></button>
       <button type="button" class="sp-btn" id="sp-reset-1"><span>Đưa mọi máy về Slide 01</span><span>↺</span></button>
-      <button type="button" class="sp-btn" id="sp-copy-control"><span>Copy link Điều khiển (cho 4 thành viên)</span><span>Copy</span></button>
-      <button type="button" class="sp-btn" id="sp-copy-view"><span>Copy link Chỉ chiếu (Share Screen)</span><span>Copy</span></button>
+      <button type="button" class="sp-btn" id="sp-toggle"><span>Đồng bộ trực tiếp</span><b id="sp-toggle-state">Đang bật</b></button>
       <a class="sp-btn" id="sp-script-link" href="./script.html" target="_blank" rel="noopener"><span>Mở Kịch bản đồng bộ (script.html)</span><span>↗</span></a>
     </div>
     <form class="sp-room" id="sp-room-form">
@@ -2169,10 +2214,11 @@
       const ovGrid = document.getElementById('ov-grid');
       const syncPanel = document.getElementById('sync-panel');
       const syncBackdrop = document.getElementById('sync-backdrop');
+      const roleGate = document.getElementById('role-gate');
       const spStatus = document.getElementById('sp-status');
       const spToggleState = document.getElementById('sp-toggle-state');
-      const spModeControl = document.getElementById('sp-mode-control');
-      const spModeView = document.getElementById('sp-mode-view');
+      const spRolePresenter = document.getElementById('sp-role-presenter');
+      const spRoleMember = document.getElementById('sp-role-member');
       const spRoomInput = document.getElementById('sp-room-input');
       const spScriptLink = document.getElementById('sp-script-link');
       const total = slides.length;
@@ -2212,9 +2258,9 @@
 
       function updateSyncUi(info) {
         document.body.dataset.syncStatus = info.status;
-        document.body.dataset.syncMode = info.mode;
+        document.body.dataset.syncRole = info.role;
         const label = info.status === 'live'
-          ? (info.mode === 'view' ? 'Chiếu' : 'Live')
+          ? (info.role === 'presenter' ? 'Người chiếu' : 'Thành viên')
           : info.status === 'local'
             ? 'Local'
             : info.status === 'connecting'
@@ -2223,7 +2269,7 @@
         document.querySelectorAll('.sync-lbl').forEach((el) => { el.textContent = label; });
 
         const desc = info.status === 'live'
-          ? `<b>Đang đồng bộ trực tiếp</b> · Phòng <code>${info.room}</code><br>${info.mode === 'view' ? 'Chế độ <b>Chỉ chiếu</b>: tự chạy theo người nói, khóa bấm nhầm.' : 'Chế độ <b>Điều khiển</b>: bấm chuyển slide sẽ đẩy tới mọi máy.'}`
+          ? `<b>Đang đồng bộ trực tiếp</b> · Phòng <code>${info.room}</code><br>${info.role === 'presenter' ? 'Vai <b>Người chiếu</b>: tự chạy khi thành viên lướt và vẫn bấm được khi tới lượt mình.' : 'Vai <b>Thành viên</b>: lướt slide trực tiếp để đồng bộ lên màn hình Người chiếu.'}`
           : info.status === 'local'
             ? `<b>Đồng bộ cục bộ (cùng trình duyệt)</b> · Phòng <code>${info.room}</code>`
             : info.status === 'connecting'
@@ -2231,10 +2277,10 @@
               : `<b>Đã tắt đồng bộ</b> · Slide chạy độc lập trên máy này.`;
         spStatus.innerHTML = desc;
         spToggleState.textContent = info.enabled ? 'Đang bật' : 'Đang tắt';
-        spModeControl.classList.toggle('on', info.mode === 'control');
-        spModeView.classList.toggle('on', info.mode === 'view');
+        spRolePresenter.classList.toggle('on', info.role === 'presenter');
+        spRoleMember.classList.toggle('on', info.role === 'member');
         spRoomInput.value = info.room;
-        spScriptLink.href = sync ? sync.buildUrl('./script.html', 'control', info.room) : './script.html';
+        spScriptLink.href = sync ? sync.buildUrl('./script.html', '', info.room) : './script.html';
       }
 
       function toggleOverview(force) {
@@ -2273,14 +2319,11 @@
         else document.exitFullscreen?.().catch(() => {});
       }
 
-      function canNavigateByPointer() {
-        return !(sync && sync.enabled && sync.mode === 'view');
-      }
-
-      document.getElementById('edge-left').addEventListener('click', () => { if (canNavigateByPointer()) go(curr - 1); });
-      document.getElementById('edge-right').addEventListener('click', () => { if (canNavigateByPointer()) go(curr + 1); });
+      document.getElementById('edge-left').addEventListener('click', () => go(curr - 1));
+      document.getElementById('edge-right').addEventListener('click', () => go(curr + 1));
 
       document.addEventListener('click', (e) => {
+        if (roleGate.classList.contains('open')) return;
         if (overview.classList.contains('open')) return;
         if (e.target.closest('#sync-panel')) return;
         if (e.target.closest('#edge-left, #edge-right')) return;
@@ -2297,10 +2340,10 @@
         }
         const btn = e.target.closest('[data-goto]');
         if (btn) {
-          if (canNavigateByPointer()) go(btn.getAttribute('data-goto'));
+          go(btn.getAttribute('data-goto'));
           return;
         }
-        if (isCompact() || !canNavigateByPointer()) return;
+        if (isCompact()) return;
         if (e.target.closest('button, a, .s-foot, .s-head')) return;
 
         const ratio = e.clientX / window.innerWidth;
@@ -2312,18 +2355,30 @@
       document.getElementById('sp-close').addEventListener('click', () => toggleSyncPanel(false));
       syncBackdrop.addEventListener('click', () => toggleSyncPanel(false));
 
-      spModeControl.addEventListener('click', () => sync?.setMode('control'));
-      spModeView.addEventListener('click', () => sync?.setMode('view'));
+      function pickRole(nextRole) {
+        sync?.setRole(nextRole);
+        roleGate.classList.remove('open');
+        try {
+          const u = new URL(location.href);
+          u.searchParams.set('role', nextRole);
+          history.replaceState(null, '', u.pathname + u.search + '#slide-' + curr);
+        } catch {}
+      }
+
+      document.getElementById('rg-presenter').addEventListener('click', () => pickRole('presenter'));
+      document.getElementById('rg-member').addEventListener('click', () => pickRole('member'));
+      spRolePresenter.addEventListener('click', () => pickRole('presenter'));
+      spRoleMember.addEventListener('click', () => pickRole('member'));
       document.getElementById('sp-toggle').addEventListener('click', () => sync?.setEnabled(!sync.enabled));
       document.getElementById('sp-reset-1').addEventListener('click', () => {
         go(1, { force: true });
         toggleSyncPanel(false);
       });
 
-      function wireCopy(id, targetMode) {
+      function wireCopy(id, targetRole) {
         const el = document.getElementById(id);
         el.addEventListener('click', () => {
-          const url = sync.buildUrl('./index.html', targetMode);
+          const url = sync.buildUrl('./index.html', targetRole);
           navigator.clipboard?.writeText(url).then(() => {
             const tag = el.lastElementChild;
             const prev = tag.textContent;
@@ -2332,17 +2387,18 @@
           });
         });
       }
-      wireCopy('sp-copy-control', 'control');
-      wireCopy('sp-copy-view', 'view');
+      wireCopy('sp-copy-presenter', 'presenter');
+      wireCopy('sp-copy-member', 'member');
 
       document.getElementById('sp-room-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        const nextUrl = sync.buildUrl('./index.html', sync.mode, spRoomInput.value);
+        const nextUrl = sync.buildUrl('./index.html', sync.role, spRoomInput.value);
         location.href = nextUrl;
       });
 
       document.addEventListener('keydown', (e) => {
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (roleGate.classList.contains('open')) return;
         if (syncPanel.classList.contains('open')) {
           if (e.key === 'Escape') { e.preventDefault(); toggleSyncPanel(false); }
           return;
@@ -2371,7 +2427,7 @@
         ty = e.touches[0].clientY;
       }, { passive: true });
       stage.addEventListener('touchend', (e) => {
-        if (tx === null || ty === null || !canNavigateByPointer()) return;
+        if (tx === null || ty === null) return;
         const dx = e.changedTouches[0].clientX - tx;
         const dy = e.changedTouches[0].clientY - ty;
         tx = null; ty = null;
@@ -2390,6 +2446,11 @@
         onSlide: (n) => go(n, { remote: true }),
         onStatus: updateSyncUi,
       });
+
+      const initParams = new URLSearchParams(location.search);
+      if (sync.enabled && !initParams.has('role') && !initParams.has('mode')) {
+        roleGate.classList.add('open');
+      }
     })();
   </script>
 </body>

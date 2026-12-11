@@ -17,7 +17,8 @@
     const params = new URLSearchParams(location.search);
     const room = sanitizeRoom(params.get('room'));
     let enabled = params.get('sync') !== '0';
-    let mode = params.get('mode') === 'view' ? 'view' : 'control';
+    const rawRole = params.get('role') || (params.get('mode') === 'view' ? 'presenter' : '');
+    let role = rawRole === 'presenter' ? 'presenter' : 'member';
 
     const topic = TOPIC_PREFIX + room;
     const clientId = 'c_' + Math.random().toString(36).slice(2, 10);
@@ -30,7 +31,7 @@
 
     function setStatus(next) {
       status = next;
-      onStatus?.({ status, enabled, mode, room, topic });
+      onStatus?.({ status, enabled, role, room, topic });
     }
 
     function applyIncoming(slide, sender, msgId) {
@@ -110,7 +111,6 @@
 
     function publish(slide, force = false) {
       if (!enabled) return;
-      if (mode === 'view' && !force) return;
       const n = Math.max(1, Math.min(totalSlides, Number(slide) || 1));
       if (!force && n === lastSentSlide) return;
       lastSentSlide = n;
@@ -146,18 +146,19 @@
       }
     }
 
-    function setMode(next) {
-      mode = next === 'view' ? 'view' : 'control';
-      onStatus?.({ status, enabled, mode, room, topic });
+    function setRole(next) {
+      role = next === 'presenter' ? 'presenter' : 'member';
+      onStatus?.({ status, enabled, role, room, topic });
     }
 
-    function buildUrl(targetPage, targetMode, targetRoom = room) {
+    function buildUrl(targetPage, targetRole, targetRoom = room) {
       const u = new URL(targetPage, location.href);
       u.search = '';
       u.hash = '';
       const r = sanitizeRoom(targetRoom);
       if (r !== DEFAULT_ROOM) u.searchParams.set('room', r);
-      if (targetMode === 'view') u.searchParams.set('mode', 'view');
+      if (targetRole === 'presenter') u.searchParams.set('role', 'presenter');
+      else if (targetRole === 'member') u.searchParams.set('role', 'member');
       return u.toString();
     }
 
@@ -165,12 +166,12 @@
 
     return {
       get room() { return room; },
-      get mode() { return mode; },
+      get role() { return role; },
       get enabled() { return enabled; },
       get status() { return status; },
       publish,
       setEnabled,
-      setMode,
+      setRole,
       buildUrl,
       reconnect: connect,
     };
